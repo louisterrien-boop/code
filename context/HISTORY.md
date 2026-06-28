@@ -7,6 +7,11 @@
 
 ## 2026-06-28
 
+### Complétion du contexte personnel
+- Profil identité, activité, objectifs, projets, partenaires et préférences renseignés
+- Cinq questions guidées, contenu validé par Louis
+- CONTEXT.md désormais utilisable par /prime et /morning
+
 ### Installation initiale du Jarvis
 - Mise en place de la structure du workspace (CLAUDE.md, commandes, dossier context)
 - Création des commandes /prime, /update et /morning

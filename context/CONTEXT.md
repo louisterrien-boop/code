@@ -10,42 +10,54 @@
 - **Prénom :** Louis
 - **Nom :** Terrien
 - **Email :** louisterrien@hotmail.com
-
-[À COMPLÉTER lors de la première session d'installation]
+- **Lieu de vie :** La Guierche, près du Mans (Sarthe)
+- **Parcours :** A vécu 4 ans en Guyane
 
 ---
 
 ## Activité professionnelle
 
-[À COMPLÉTER : poste, secteur, entreprise, indépendant, etc.]
+Étudiant en Bac Pro Métiers du Froid et Énergies Renouvelables au Lycée Saint Joseph LaSalle de Pruillé le Chétif.
+
+Certifications en cours :
+- Habilitation électrique B1V
+- Habilitation électrique BR
+- Certification fluidique (manipulation des fluides frigorigènes)
 
 ---
 
 ## Objectifs court terme
 
-[À COMPLÉTER : top 3 objectifs en cours]
-
-1.
-2.
-3.
+1. Réussir le bac pro
+2. Avancer sur les stages en entreprise
+3. Lancer un projet d'entreprise dans la climatisation (location, pose, maintenance, dépannage), construit avec Claude Code
 
 ---
 
 ## Projets actifs
 
-[À COMPLÉTER : liste des projets en cours, avec une ligne de description]
+- Montée en compétence sur Claude Code, GitHub et l'écosystème d'outils associé
+- À venir : création d'un site, d'une page ou d'un compte pro
+- Pas encore de dossier formel de création d'entreprise ouvert
 
 ---
 
 ## Partenaires et collaborations
 
-[À COMPLÉTER : personnes clés dans mon écosystème]
+- Associés potentiels : amis (à identifier au fil du temps)
+- Un mentor apprécié (à nommer plus tard)
+- Pas de membre de famille impliqué dans le projet
+- Recherche d'un ami avec qui construire quelque chose
 
 ---
 
 ## Préférences personnelles
 
-[À COMPLÉTER : ce qui m'aide à mieux fonctionner, mon rythme, mes habitudes]
+- Disponible et efficace tout au long de la journée
+- Accepte autant les réponses courtes que détaillées, lit tout
+- Ne pas être dérangé pendant les cours au lycée
+- Style et ton de communication libres, à ajuster avec le temps
+- Sport pratiqué : basket
 
 ---
 
