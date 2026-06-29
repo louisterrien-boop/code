@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<title>ZÉPHYR — Climatisation à domicile</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background-color: #F8F6F1; color: #1A1A1A; font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(143,175,138,0.35); }
+  input, select, textarea, button { font-family: inherit; }
+
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.25); }
+  }
+
+  .nav-link { text-decoration: none; font-size: 13px; font-weight: 400; letter-spacing: 0.05em; color: #1A1A1A; transition: color 0.2s; }
+  .nav-link:hover { color: #3D5E3A; }
+
+  .btn-nav { text-decoration: none; display: inline-flex; align-items: center; padding: 12px 26px; background-color: #1A1A1A; color: #F8F6F1; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; border-radius: 100px; transition: background-color 0.25s, transform 0.2s; }
+  .btn-nav:hover { background-color: #3D5E3A; transform: translateY(-1px); }
+
+  .btn-hero-primary { text-decoration: none; display: inline-flex; align-items: center; padding: 17px 36px; background-color: #8FAF8A; color: #1A1A1A; font-size: 15px; font-weight: 500; letter-spacing: 0.03em; border-radius: 100px; transition: background-color 0.25s, transform 0.2s, box-shadow 0.25s; box-shadow: 0 4px 20px rgba(143,175,138,0.45); }
+  .btn-hero-primary:hover { background-color: #3D5E3A; color: #F8F6F1; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(61,94,58,0.35); }
+
+  .btn-hero-secondary { text-decoration: none; display: inline-flex; align-items: center; padding: 17px 36px; border: 1.5px solid rgba(26,26,26,0.16); color: #1A1A1A; font-size: 15px; font-weight: 400; letter-spacing: 0.03em; border-radius: 100px; transition: border-color 0.25s, background-color 0.25s; }
+  .btn-hero-secondary:hover { border-color: #1A1A1A; background-color: rgba(26,26,26,0.04); }
+
+  .btn-product-primary { text-decoration: none; display: inline-flex; align-items: center; padding: 15px 30px; background-color: #8FAF8A; color: #1A1A1A; font-size: 14px; font-weight: 500; letter-spacing: 0.04em; border-radius: 100px; transition: background-color 0.25s, transform 0.2s; }
+  .btn-product-primary:hover { background-color: #3D5E3A; color: #F8F6F1; transform: translateY(-2px); }
+
+  .btn-product-secondary { text-decoration: none; display: inline-flex; align-items: center; padding: 15px 30px; border: 1.5px solid rgba(26,26,26,0.15); color: #1A1A1A; font-size: 14px; font-weight: 400; letter-spacing: 0.04em; border-radius: 100px; transition: border-color 0.25s, background-color 0.25s; }
+  .btn-product-secondary:hover { border-color: #1A1A1A; background-color: rgba(26,26,26,0.04); }
+
+  .offer-card { background-color: #fff; border: 1px solid rgba(26,26,26,0.07); border-radius: 24px; padding: 56px 48px; transition: transform 0.35s ease, box-shadow 0.35s ease; }
+  .offer-card:hover { transform: translateY(-6px); box-shadow: 0 24px 64px rgba(26,26,26,0.09); }
+
+  .btn-offer-location { display: block; text-align: center; text-decoration: none; padding: 16px 32px; border: 1.5px solid rgba(26,26,26,0.15); color: #1A1A1A; font-size: 14px; font-weight: 500; letter-spacing: 0.05em; border-radius: 100px; transition: background-color 0.25s, border-color 0.25s, color 0.25s; }
+  .btn-offer-location:hover { background-color: #1A1A1A; color: #F8F6F1; border-color: #1A1A1A; }
+
+  .offer-card-featured { background-color: #3D5E3A; border-radius: 24px; padding: 56px 48px; position: relative; overflow: hidden; transition: transform 0.35s ease, box-shadow 0.35s ease; }
+  .offer-card-featured:hover { transform: translateY(-6px); box-shadow: 0 24px 64px rgba(26,26,26,0.28); }
+
+  .btn-offer-achat { display: block; text-align: center; text-decoration: none; padding: 16px 32px; background-color: #8FAF8A; color: #1A1A1A; font-size: 14px; font-weight: 500; letter-spacing: 0.05em; border-radius: 100px; transition: background-color 0.25s, transform 0.2s; }
+  .btn-offer-achat:hover { background-color: #F8F6F1; transform: translateY(-1px); }
+
+  .feature-card { background-color: rgba(248,246,241,0.9); border-radius: 20px; padding: 52px 48px; transition: transform 0.3s; }
+  .feature-card:hover { transform: translateY(-4px); }
+
+  .review-card { background-color: #fff; border: 1px solid rgba(26,26,26,0.06); border-radius: 20px; padding: 40px; display: flex; flex-direction: column; transition: transform 0.3s, box-shadow 0.3s; }
+  .review-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(26,26,26,0.07); }
+
+  .btn-contact-phone { text-decoration: none; display: inline-flex; align-items: center; gap: 12px; padding: 16px 28px; background-color: #1A1A1A; border-radius: 100px; transition: background-color 0.25s, transform 0.2s; }
+  .btn-contact-phone:hover { background-color: #3D5E3A; transform: translateY(-2px); }
+
+  .btn-contact-rdv { text-decoration: none; display: inline-flex; align-items: center; padding: 16px 28px; border: 1.5px solid rgba(26,26,26,0.15); color: #1A1A1A; font-size: 15px; font-weight: 400; letter-spacing: 0.03em; border-radius: 100px; transition: background-color 0.25s, border-color 0.25s; }
+  .btn-contact-rdv:hover { background-color: rgba(26,26,26,0.04); border-color: #1A1A1A; }
+
+  .footer-link { text-decoration: none; font-size: 14px; font-weight: 300; color: rgba(248,246,241,0.62); transition: color 0.2s; }
+  .footer-link:hover { color: #8FAF8A; }
+
+  .footer-link-sm { text-decoration: none; font-size: 13px; color: rgba(248,246,241,0.3); transition: color 0.2s; }
+  .footer-link-sm:hover { color: rgba(248,246,241,0.55); }
+
+  .footer-link-legal { text-decoration: none; font-size: 12px; color: rgba(248,246,241,0.22); transition: color 0.2s; }
+  .footer-link-legal:hover { color: rgba(248,246,241,0.55); }
+
+  .form-input { background-color: rgba(248,246,241,0.07); border: 1px solid rgba(248,246,241,0.12); border-radius: 12px; padding: 14px 18px; font-size: 15px; color: #F8F6F1; outline: none; transition: border-color 0.2s; width: 100%; }
+  .form-input:focus { border-color: #8FAF8A; }
+  .form-input option { background-color: #3D5E3A; }
+
+  .btn-submit { padding: 18px 32px; background-color: #8FAF8A; color: #1A1A1A; font-size: 15px; font-weight: 500; letter-spacing: 0.05em; border: none; border-radius: 100px; cursor: pointer; margin-top: 8px; transition: background-color 0.25s, transform 0.2s, box-shadow 0.25s; box-shadow: 0 4px 20px rgba(0,0,0,0.2); width: 100%; }
+  .btn-submit:hover { background-color: #F8F6F1; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.25); }
+
+  .pulse-dot { width: 7px; height: 7px; background-color: #3D5E3A; border-radius: 50%; animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
+  .float-badge { animation: floatY 5s ease-in-out infinite; }
+
+  [data-reveal] { opacity: 0; transform: translateY(40px); }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr !important; }
+    .hero-visual { display: none !important; }
+    .product-grid { grid-template-columns: 1fr !important; }
+    .offers-grid { grid-template-columns: 1fr !important; }
+    .features-grid { grid-template-columns: 1fr !important; }
+    .reviews-grid { grid-template-columns: 1fr !important; }
+    .stats-grid { grid-template-columns: 1fr !important; }
+    .reserve-grid { grid-template-columns: 1fr !important; }
+    .contact-flex { flex-direction: column !important; }
+    .footer-grid { grid-template-columns: 1fr !important; }
+    .nav-links { display: none !important; }
+    section, nav > div { padding-left: 24px !important; padding-right: 24px !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav" style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: transparent; box-shadow: none; transition: background 0.4s ease, box-shadow 0.4s ease; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 0 48px; height: 72px; display: flex; align-items: center; justify-content: space-between;">
+    <div>
+      <div style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; letter-spacing: 0.18em; color: #1A1A1A; line-height: 1;">ZÉPHYR</div>
+      <div style="font-size: 9px; font-weight: 400; letter-spacing: 0.22em; color: rgba(26,26,26,0.38); text-transform: uppercase; margin-top: 2px;">Climatisation</div>
+    </div>
+    <div class="nav-links" style="display: flex; align-items: center; gap: 40px;">
+      <a href="#offres" class="nav-link">Nos offres</a>
+      <a href="#pourquoi" class="nav-link">Engagements</a>
+      <a href="#avis" class="nav-link">Avis clients</a>
+      <a href="#reserver" class="nav-link">Réserver</a>
+    </div>
+    <a href="#reserver" class="btn-nav">Louer maintenant</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="min-height: 100vh; display: flex; align-items: center; background-color: #F8F6F1; padding-top: 72px; position: relative; overflow: hidden;">
+  <div style="position: absolute; inset: 0; background-image: radial-gradient(rgba(143,175,138,0.18) 1.5px, transparent 1.5px); background-size: 30px 30px; pointer-events: none;"></div>
+  <div class="hero-grid" style="max-width: 1280px; margin: 0 auto; width: 100%; padding: 72px 48px; display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 64px; position: relative; z-index: 1;">
+
+    <div>
+      <div style="display: inline-flex; align-items: center; gap: 10px; background-color: rgba(143,175,138,0.16); border: 1px solid rgba(143,175,138,0.32); border-radius: 100px; padding: 7px 18px; margin-bottom: 52px;">
+        <div class="pulse-dot"></div>
+        <span style="font-size: 12px; font-weight: 500; color: #3D5E3A; letter-spacing: 0.05em;">Canicule en cours — Livraison en 24h</span>
+      </div>
+      <h1 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 5.6vw, 88px); font-weight: 300; line-height: 1.08; letter-spacing: -0.025em; color: #1A1A1A; margin-bottom: 30px;">
+        38° dehors.<br>
+        <em style="font-style: italic; color: #3D5E3A;">22° chez vous.</em>
+      </h1>
+      <p style="font-size: 17px; font-weight: 300; line-height: 1.78; color: #555; max-width: 460px; margin-bottom: 52px;">
+        Livraison et installation comprises, dès aujourd'hui.<br>Parce que la chaleur n'attend pas, votre fraîcheur non plus.
+      </p>
+      <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+        <a href="#reserver" class="btn-hero-primary">Louer un climatiseur</a>
+        <a href="#offres" class="btn-hero-secondary">Acheter maintenant</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px; margin-top: 52px;">
+        <div style="display: flex;">
+          <div style="width: 32px; height: 32px; border-radius: 50%; background-color: #8FAF8A; border: 2px solid #F8F6F1; display: flex; align-items: center; justify-content: center;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 500; color: #1A1A1A;">S</span></div>
+          <div style="width: 32px; height: 32px; border-radius: 50%; background-color: #3D5E3A; border: 2px solid #F8F6F1; display: flex; align-items: center; justify-content: center; margin-left: -9px;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 500; color: #F8F6F1;">T</span></div>
+          <div style="width: 32px; height: 32px; border-radius: 50%; background-color: #6B8E68; border: 2px solid #F8F6F1; display: flex; align-items: center; justify-content: center; margin-left: -9px;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 500; color: #F8F6F1;">M</span></div>
+          <div style="width: 32px; height: 32px; border-radius: 50%; background-color: rgba(143,175,138,0.28); border: 2px solid #F8F6F1; display: flex; align-items: center; justify-content: center; margin-left: -9px;"><span style="font-size: 10px; font-weight: 500; color: #3D5E3A;">+8</span></div>
+        </div>
+        <div>
+          <div style="color: #8FAF8A; font-size: 13px; letter-spacing: 2px; margin-bottom: 2px;">★★★★★</div>
+          <span style="font-size: 13px; color: #888; font-weight: 300;">1 200+ clients satisfaits</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" style="display: flex; justify-content: center; align-items: center; position: relative; height: 520px;">
+      <div style="position: absolute; width: 424px; height: 424px; border: 1px solid rgba(143,175,138,0.18); border-radius: 50%;"></div>
+      <div style="position: absolute; width: 384px; height: 384px; border: 1px dashed rgba(143,175,138,0.13); border-radius: 50%;"></div>
+      <div style="width: 348px; height: 348px; background: linear-gradient(148deg, #97BA92 0%, #7EA57A 100%); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 40px 100px rgba(61,94,58,0.22), inset 0 0 0 1px rgba(255,255,255,0.18);">
+        <span style="font-family: 'Cormorant Garamond', serif; font-size: 106px; font-weight: 300; color: #1A1A1A; line-height: 1; letter-spacing: -0.05em;">22°</span>
+        <span style="font-size: 11px; font-weight: 500; letter-spacing: 0.24em; color: rgba(26,26,26,0.42); text-transform: uppercase; margin-top: 6px;">chez vous</span>
+      </div>
+      <div class="float-badge" style="position: absolute; top: 28px; right: 0; background-color: #F8F6F1; border: 1px solid rgba(196,96,58,0.14); border-radius: 18px; padding: 16px 24px; box-shadow: 0 8px 32px rgba(26,26,26,0.09);">
+        <div style="font-size: 10px; font-weight: 500; letter-spacing: 0.15em; color: #BBB; text-transform: uppercase; margin-bottom: 4px;">Dehors</div>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 400; color: #C4603A; line-height: 1; letter-spacing: -0.03em;">38°</div>
+      </div>
+      <div style="position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%); background-color: rgba(26,26,26,0.055); border-radius: 100px; padding: 6px 18px; white-space: nowrap;">
+        <span style="font-size: 11px; font-weight: 400; letter-spacing: 0.1em; color: rgba(26,26,26,0.4);">Différence : −16°</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUIT -->
+<section style="padding: 100px 48px; background-color: #F8F6F1; border-top: 1px solid rgba(26,26,26,0.06);">
+  <div class="product-grid" style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+    <div style="position: relative;">
+      <div style="border-radius: 28px; overflow: hidden; border: 3px solid #3D5E3A; box-shadow: 0 0 0 6px rgba(143,175,138,0.18);">
+        <div style="height: 12px; background: linear-gradient(90deg, #3D5E3A 0%, #8FAF8A 60%, #3D5E3A 100%);"></div>
+        <div style="background-color: #8FAF8A; aspect-ratio: 3/4; position: relative; display: flex; align-items: center; justify-content: center;">
+          <div style="text-align: center; padding: 32px; color: rgba(26,26,26,0.45); font-size: 14px; font-weight: 400; letter-spacing: 0.05em; line-height: 1.8;">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="margin-bottom: 16px; display: block; margin-left: auto; margin-right: auto;"><rect x="6" y="6" width="36" height="36" rx="4" stroke="rgba(26,26,26,0.3)" stroke-width="1.5" fill="none"/><path d="M6 16 L42 16" stroke="rgba(26,26,26,0.3)" stroke-width="1.5"/><circle cx="24" cy="30" r="6" stroke="rgba(26,26,26,0.3)" stroke-width="1.5" fill="none"/></svg>
+            Photo du climatiseur portable
+          </div>
+        </div>
+        <div style="height: 12px; background: linear-gradient(90deg, #8FAF8A 0%, #3D5E3A 100%);"></div>
+      </div>
+      <div style="position: absolute; bottom: 24px; left: 24px; background-color: rgba(248,246,241,0.95); backdrop-filter: blur(8px); border-radius: 12px; padding: 12px 18px; box-shadow: 0 4px 16px rgba(26,26,26,0.08);">
+        <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.18em; color: #8FAF8A; text-transform: uppercase; margin-bottom: 3px;">Disponible</div>
+        <div style="font-size: 14px; font-weight: 500; color: #1A1A1A;">Livraison sous 24h</div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size: 11px; font-weight: 500; letter-spacing: 0.22em; color: #8FAF8A; text-transform: uppercase; margin-bottom: 20px;">Notre produit phare</p>
+      <h2 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 3.6vw, 50px); font-weight: 300; color: #1A1A1A; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 20px;">Climatiseur portable<br><em style="font-style: italic; color: #3D5E3A;">silencieux &amp; puissant</em></h2>
+      <p style="font-size: 16px; font-weight: 300; color: #555; line-height: 1.8; margin-bottom: 48px;">Compact, sans installation fixe, il rafraîchit jusqu'à 35 m² en quelques minutes. Idéal pour une chambre, un salon ou un bureau.</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 48px;">
+        <div style="background-color: rgba(143,175,138,0.1); border-radius: 16px; padding: 22px 24px;">
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 300; color: #1A1A1A; line-height: 1;">2 400 W</div>
+          <div style="font-size: 12px; font-weight: 400; color: #888; letter-spacing: 0.05em; margin-top: 6px;">Puissance</div>
+        </div>
+        <div style="background-color: rgba(143,175,138,0.1); border-radius: 16px; padding: 22px 24px;">
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 300; color: #1A1A1A; line-height: 1;">35 m²</div>
+          <div style="font-size: 12px; font-weight: 400; color: #888; letter-spacing: 0.05em; margin-top: 6px;">Surface couverte</div>
+        </div>
+        <div style="background-color: rgba(143,175,138,0.1); border-radius: 16px; padding: 22px 24px;">
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 300; color: #1A1A1A; line-height: 1;">42 dB</div>
+          <div style="font-size: 12px; font-weight: 400; color: #888; letter-spacing: 0.05em; margin-top: 6px;">Niveau sonore</div>
+        </div>
+        <div style="background-color: rgba(143,175,138,0.1); border-radius: 16px; padding: 22px 24px;">
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 300; color: #1A1A1A; line-height: 1;">3 modes</div>
+          <div style="font-size: 12px; font-weight: 400; color: #888; letter-spacing: 0.05em; margin-top: 6px;">Ventilation</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+        <a href="#reserver" class="btn-product-primary">Louer ce modèle</a>
+        <a href="#offres" class="btn-product-secondary">Voir les tarifs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFRES -->
+<section id="offres" style="padding: 120px 48px; background-color: #F8F6F1;">
+  <div style="max-width: 1280px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 80px;" data-reveal>
+      <p style="font-size: 11px; font-weight: 500; letter-spacing: 0.22em; color: #8FAF8A; text-transform: uppercase; margin-bottom: 18px;">Nos formules</p>
+      <h2 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4vw, 56px); font-weight: 300; color: #1A1A1A; line-height: 1.14; letter-spacing: -0.02em;">Choisissez votre formule fraîcheur</h2>
+    </div>
+    <div class="offers-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 960px; margin: 0 auto;">
+
+      <div class="offer-card" data-reveal style="transition-delay: 0ms;">
+        <p style="font-size: 10px; font-weight: 600; letter-spacing: 0.26em; color: #8FAF8A; text-transform: uppercase; margin-bottom: 28px;">Location</p>
+        <div style="display: flex; align-items: baseline; gap: 0; margin-bottom: 6px;">
+          <span style="font-family: 'Cormorant Garamond', serif; font-size: 70px; font-weight: 300; color: #1A1A1A; line-height: 1; letter-spacing: -0.04em;">12,90</span>
+          <span style="font-size: 20px; font-weight: 300; color: #AAA; margin-left: 5px;">€</span>
+          <span style="font-size: 15px; font-weight: 300; color: #BBB; margin-left: 3px;">/jour</span>
+        </div>
+        <p style="font-size: 14px; color: #BBB; font-weight: 300; margin-bottom: 44px;">Sans engagement, durée libre</p>
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 48px; padding-bottom: 44px; border-bottom: 1px solid rgba(26,26,26,0.06);">
+          <div style="display: flex; align-items: center; gap: 14px;"><div style="width: 22px; height: 22px; border-radius: 50%; background-color: rgba(143,175,138,0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><div style="width: 7px; height: 7px; background-color: #3D5E3A; border-radius: 50%;"></div></div><span style="font-size: 15px; font-weight: 300; color: #3A3A3A;">Livraison et pose incluses</span></div>
+          <div style="display: flex; align-items: center; gap: 14px;"><div style="width: 22px; height: 22px; border-radius: 50%; background-color: rgba(143,175,138,0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><div style="width: 7px; height: 7px; background-color: #3D5E3A; border-radius: 50%;"></div></div><span style="font-size: 15px; font-weight: 300; color: #3A3A3A;">Récupération en fin de période</span></div>
+          <div style="display: flex; align-items: center; gap: 14px;"><div style="width: 22px; height: 22px; border-radius: 50%; background-color: rgba(143,175,138,0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><div style="width: 7px; height: 7px; background-color: #3D5E3A; border-radius: 50%;"></div></div><span style="font-size: 15px; font-weight: 300; color: #3A3A3A;">Matériel certifié et révisé</span></div>
+          <div style="display: flex; align-items: center; gap: 14px;"><div style="width: 22px; height: 22px; border-radius: 50%; background-color: rgba(143,175,138,0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><div style="width: 7px; height: 7px; background-color: #3D5E3A; border-radius: 50%;"></div></div><span style="font-size: 15px; font-weight: 300; color: #3A3A3A;">Assistance téléphonique 7j/7</span></div>
+        </div>
+        <a href="#reserver" class="btn-offer-location">Réserver la location →</a>
+      </div>
+
+      <div class="offer-card-featured" data-reveal style="transition-delay: 160ms;">
+        <div style="position: absolute; top: -64px; right: -64px; width: 210px; height: 210px; background-color: rgba(248,246,241,0.05); border-radius: 50%; pointer-events: none;"></div>
+        <div style="position: absolute; top: -24px; right: -24px; width: 128px; height: 128px; background-color: rgba(248,246,241,0.04); border-radius: 50%; pointer-events: none;"></div>
+        <div style="position: absolute; top: 24px; right: 24px; background-color: rgba(143,175,138,0.22); border-radius: 100px; padding: 5px 14px;"><span style="font-size: 10px; font-weight: 600; letter-spacing: 0.16em; color: rgba(248,246,241,0.8); text-transform: uppercase;">Populaire</span></div>
+        <p style="font-size: 10px; font-weight: 600; letter-spacing: 0.26em; color: rgba(143,175,138,0.72); text-transform: uppercase; margin-bottom: 28px;">Achat</p>
+        <div style="display: flex; align-items: baseline; gap: 0; margin-bottom: 6px;">
+          <span style="font-family: 'Cormorant Garamond', serif; font-size: 70px; font-weight: 300; color: #F8F6F1; line-height: 1; letter-spacing: -0.04em;">199</span>
+          <span style="font-size: 20px; font-weight: 300; color: rgba(248,246,241,0.45); margin-left: 5px;">€</span>
+        </div>
+        <p style="font-size: 14px; color: rgba(248,246,241,0.38); font-weight: 300; margin-bottom: 44px;">Paiement unique — vous êtes propriétaire</p>
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 48px; padding-bottom: 44px; border-bottom: 1px solid rgba(248,246,241,0.08);">
+          <div style="display: flex; align-items: center; gap: 14px;"><div style="width: 22px; height: 22px; border-radius: 50%; background-color: rgba(143,175,138,0.22); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><div style="width: 7px; height: 7px; background-color: #8FAF8A; border-radius: 50%;"></div></div><span style="font-size: 15px; font-weight: 300; color: rgba(248,246,241,0.82);">Installation professionnelle incluse</span></div>
+          <div style="display: flex; align-items: center; gap: 14px;"><div style="width: 22px; height: 22px; border-radius: 50%; background-color: rgba(143,175,138,0.22); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><div style="width: 7px; height: 7px; background-color: #8FAF8A; border-radius: 50%;"></div></div><span style="font-size: 15px; font-weight: 300; color: rgba(248,246,241,0.82);">2 ans de garantie constructeur</span></div>
+          <div style="display: flex; align-items: center; gap: 14px;"><div style="width: 22px; height: 22px; border-radius: 50%; background-color: rgba(143,175,138,0.22); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><div style="width: 7px; height: 7px; background-color: #8FAF8A; border-radius: 50%;"></div></div><span style="font-size: 15px; font-weight: 300; color: rgba(248,246,241,0.82);">Entretien annuel offert la 1re année</span></div>
+          <div style="display: flex; align-items: center; gap: 14px;"><div style="width: 22px; height: 22px; border-radius: 50%; background-color: rgba(143,175,138,0.22); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><div style="width: 7px; height: 7px; background-color: #8FAF8A; border-radius: 50%;"></div></div><span style="font-size: 15px; font-weight: 300; color: rgba(248,246,241,0.82);">SAV prioritaire à vie</span></div>
+        </div>
+        <a href="#reserver" class="btn-offer-achat">Commander maintenant →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI -->
+<section id="pourquoi" style="padding: 120px 48px; background-color: #8FAF8A;">
+  <div style="max-width: 1280px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 80px;" data-reveal>
+      <p style="font-size: 11px; font-weight: 500; letter-spacing: 0.22em; color: rgba(26,26,26,0.42); text-transform: uppercase; margin-bottom: 18px;">Nos engagements</p>
+      <h2 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4vw, 56px); font-weight: 300; color: #1A1A1A; line-height: 1.14; letter-spacing: -0.02em;">Pourquoi nous choisir</h2>
+    </div>
+    <div class="features-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px;">
+      <div class="feature-card" data-reveal style="transition-delay: 0ms;">
+        <div style="width: 52px; height: 52px; margin-bottom: 28px;">
+          <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="24" fill="rgba(143,175,138,0.14)"/><path d="M16 26 L36 26 M27 18 L36 26 L27 34" stroke="#3D5E3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 21 L23 21 M16 31 L23 31" stroke="#8FAF8A" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #1A1A1A; margin-bottom: 12px; letter-spacing: -0.01em;">Livraison rapide</h3>
+        <p style="font-size: 15px; font-weight: 300; color: #555; line-height: 1.76;">Livraison et installation en moins de 24 heures dans tout le département. Parce que la canicule n'attend pas.</p>
+      </div>
+      <div class="feature-card" data-reveal style="transition-delay: 100ms;">
+        <div style="width: 52px; height: 52px; margin-bottom: 28px;">
+          <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="24" fill="rgba(143,175,138,0.14)"/><rect x="19" y="20" width="14" height="14" rx="2" stroke="#3D5E3A" stroke-width="1.5"/><path d="M22 27 L25 30 L30 23" stroke="#8FAF8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 20 L23 17 L29 17 L29 20" stroke="#3D5E3A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #1A1A1A; margin-bottom: 12px; letter-spacing: -0.01em;">Installation incluse</h3>
+        <p style="font-size: 15px; font-weight: 300; color: #555; line-height: 1.76;">Nos techniciens certifiés s'occupent de tout, de A à Z. Vous n'avez qu'à profiter de la fraîcheur.</p>
+      </div>
+      <div class="feature-card" data-reveal style="transition-delay: 200ms;">
+        <div style="width: 52px; height: 52px; margin-bottom: 28px;">
+          <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="24" fill="rgba(143,175,138,0.14)"/><path d="M18 26 C18 21 21 17 26 17 C31 17 34 21 34 26" stroke="#3D5E3A" stroke-width="1.5" stroke-linecap="round"/><rect x="14" y="24" width="8" height="8" rx="2" stroke="#3D5E3A" stroke-width="1.5"/><rect x="30" y="24" width="8" height="8" rx="2" stroke="#3D5E3A" stroke-width="1.5"/><path d="M34 32 C34 36 31 37.5 28 37.5" stroke="#3D5E3A" stroke-width="1.5" stroke-linecap="round"/><circle cx="28" cy="37.5" r="1.8" fill="#8FAF8A"/></svg>
+        </div>
+        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #1A1A1A; margin-bottom: 12px; letter-spacing: -0.01em;">SAV réactif 7j/7</h3>
+        <p style="font-size: 15px; font-weight: 300; color: #555; line-height: 1.76;">Notre équipe est disponible 7 jours sur 7, de 8h à 20h. Intervention en urgence sous 4h garantie.</p>
+      </div>
+      <div class="feature-card" data-reveal style="transition-delay: 300ms;">
+        <div style="width: 52px; height: 52px; margin-bottom: 28px;">
+          <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="24" fill="rgba(143,175,138,0.14)"/><circle cx="26" cy="26" r="12" stroke="#3D5E3A" stroke-width="1.5"/><path d="M21 26 L24 29 L31 22" stroke="#8FAF8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #1A1A1A; margin-bottom: 12px; letter-spacing: -0.01em;">Matériel certifié</h3>
+        <p style="font-size: 15px; font-weight: 300; color: #555; line-height: 1.76;">Tous nos climatiseurs sont testés, révisés et certifiés CE. Marques premium, garanties constructeur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis" style="padding: 120px 48px; background-color: #F8F6F1;">
+  <div style="max-width: 1280px; margin: 0 auto;">
+    <div id="stats-bar" class="stats-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; background-color: rgba(26,26,26,0.04); border-radius: 20px; overflow: hidden; margin-bottom: 100px; border: 1px solid rgba(26,26,26,0.06);" data-reveal>
+      <div style="padding: 48px 40px; text-align: center; border-right: 1px solid rgba(26,26,26,0.06);">
+        <div id="counter-clients" style="font-family: 'Cormorant Garamond', serif; font-size: 60px; font-weight: 300; color: #1A1A1A; line-height: 1; letter-spacing: -0.04em;">0</div>
+        <div style="font-size: 11px; font-weight: 400; color: #AAA; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">clients satisfaits</div>
+      </div>
+      <div style="padding: 48px 40px; text-align: center; border-right: 1px solid rgba(26,26,26,0.06);">
+        <div id="counter-satisfaction" style="font-family: 'Cormorant Garamond', serif; font-size: 60px; font-weight: 300; color: #1A1A1A; line-height: 1; letter-spacing: -0.04em;">0%</div>
+        <div style="font-size: 11px; font-weight: 400; color: #AAA; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">taux de satisfaction</div>
+      </div>
+      <div style="padding: 48px 40px; text-align: center;">
+        <div id="counter-note" style="font-family: 'Cormorant Garamond', serif; font-size: 60px; font-weight: 300; color: #1A1A1A; line-height: 1; letter-spacing: -0.04em;">0/5</div>
+        <div style="font-size: 11px; font-weight: 400; color: #AAA; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">note moyenne</div>
+      </div>
+    </div>
+    <div style="text-align: center; margin-bottom: 64px;" data-reveal>
+      <p style="font-size: 11px; font-weight: 500; letter-spacing: 0.22em; color: #8FAF8A; text-transform: uppercase; margin-bottom: 18px;">Témoignages</p>
+      <h2 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4vw, 56px); font-weight: 300; color: #1A1A1A; line-height: 1.14; letter-spacing: -0.02em;">Ce que disent nos clients</h2>
+    </div>
+    <div class="reviews-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px;">
+      <div class="review-card" data-reveal style="transition-delay: 0ms;">
+        <div style="color: #8FAF8A; font-size: 17px; letter-spacing: 3px; margin-bottom: 22px;">★★★★★</div>
+        <p style="font-size: 15px; font-weight: 300; color: #3A3A3A; line-height: 1.8; flex: 1; margin-bottom: 32px;">"Livrés en 24h en pleine canicule. L'installateur était ponctuel et très professionnel. Notre appartement est enfin vivable. Je recommande vivement."</p>
+        <div style="display: flex; align-items: center; gap: 14px; border-top: 1px solid rgba(26,26,26,0.05); padding-top: 24px;">
+          <div style="width: 42px; height: 42px; background: linear-gradient(135deg, #8FAF8A, #6B8E68); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: #1A1A1A;">S</span></div>
+          <div>
+            <div style="font-size: 14px; font-weight: 500; color: #1A1A1A;">Sophie M.</div>
+            <div style="font-size: 12px; color: #AAA; font-weight: 300; margin-top: 2px;">Lyon — juillet 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card" data-reveal style="transition-delay: 120ms;">
+        <div style="color: #8FAF8A; font-size: 17px; letter-spacing: 3px; margin-bottom: 22px;">★★★★★</div>
+        <p style="font-size: 15px; font-weight: 300; color: #3A3A3A; line-height: 1.8; flex: 1; margin-bottom: 32px;">"Location pour 3 semaines, matériel récent et silencieux. Parfait pour la chambre et le bureau. Je re-louerai sans hésiter la saison prochaine."</p>
+        <div style="display: flex; align-items: center; gap: 14px; border-top: 1px solid rgba(26,26,26,0.05); padding-top: 24px;">
+          <div style="width: 42px; height: 42px; background: linear-gradient(135deg, #3D5E3A, #2A4028); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: #F8F6F1;">T</span></div>
+          <div>
+            <div style="font-size: 14px; font-weight: 500; color: #1A1A1A;">Thomas B.</div>
+            <div style="font-size: 12px; color: #AAA; font-weight: 300; margin-top: 2px;">Paris 15e — août 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card" data-reveal style="transition-delay: 240ms;">
+        <div style="color: #8FAF8A; font-size: 17px; letter-spacing: 3px; margin-bottom: 22px;">★★★★★</div>
+        <p style="font-size: 15px; font-weight: 300; color: #3A3A3A; line-height: 1.8; flex: 1; margin-bottom: 32px;">"J'ai d'abord loué pour tester, puis finalement acheté. Le service est impeccable du début à la fin. L'équipe est toujours réactive et à l'écoute."</p>
+        <div style="display: flex; align-items: center; gap: 14px; border-top: 1px solid rgba(26,26,26,0.05); padding-top: 24px;">
+          <div style="width: 42px; height: 42px; background: linear-gradient(135deg, #8FAF8A, #3D5E3A); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: #1A1A1A;">M</span></div>
+          <div>
+            <div style="font-size: 14px; font-weight: 500; color: #1A1A1A;">Marie-Claire F.</div>
+            <div style="font-size: 12px; color: #AAA; font-weight: 300; margin-top: 2px;">Bordeaux — juin 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RÉSERVER -->
+<section id="reserver" style="padding: 120px 48px; background-color: #3D5E3A;">
+  <div class="reserve-grid" style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.08fr; gap: 96px; align-items: start;">
+    <div style="padding-top: 8px;" data-reveal>
+      <p style="font-size: 11px; font-weight: 500; letter-spacing: 0.22em; color: rgba(143,175,138,0.7); text-transform: uppercase; margin-bottom: 24px;">Prise de rendez-vous</p>
+      <h2 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 3.8vw, 54px); font-weight: 300; color: #F8F6F1; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 30px;">La fraîcheur,<br><em style="font-style: italic; color: #8FAF8A;">dès demain.</em></h2>
+      <p style="font-size: 16px; font-weight: 300; color: rgba(248,246,241,0.62); line-height: 1.8; margin-bottom: 56px;">Réservez en ligne et nous vous rappelons dans l'heure pour confirmer votre installation. Simple, rapide, efficace.</p>
+      <div style="display: flex; flex-direction: column; gap: 22px;">
+        <div style="display: flex; align-items: center; gap: 20px;">
+          <div style="width: 48px; height: 48px; background-color: rgba(143,175,138,0.14); border: 1px solid rgba(143,175,138,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 3L6.5 6.5C6.5 6.5 6 9 8 11C10 13 12.5 12.5 12.5 12.5L16 16C16 16 13 17.5 10 15C7 12.5 4 8.5 3 3Z" stroke="#8FAF8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; color: #F8F6F1; letter-spacing: 0.03em;">07 82 71 28 35</div>
+            <div style="font-size: 13px; color: rgba(248,246,241,0.38); font-weight: 300; margin-top: 2px;">Lun–Sam, 8h–19h</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 20px;">
+          <div style="width: 48px; height: 48px; background-color: rgba(143,175,138,0.14); border: 1px solid rgba(143,175,138,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="#8FAF8A" stroke-width="1.5"/><path d="M2 7.5 L10 12.5 L18 7.5" stroke="#8FAF8A" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div style="font-size: 15px; font-weight: 400; color: #F8F6F1;">contact@zephyr-clim.fr</div>
+            <div style="font-size: 13px; color: rgba(248,246,241,0.38); font-weight: 300; margin-top: 2px;">Réponse sous 2h</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-reveal style="transition-delay: 160ms;">
+      <div id="form-container">
+        <form id="contact-form" style="display: flex; flex-direction: column; gap: 18px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <label style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: rgba(248,246,241,0.45); text-transform: uppercase;">Prénom *</label>
+              <input type="text" name="prenom" required placeholder="Sophie" class="form-input">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <label style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: rgba(248,246,241,0.45); text-transform: uppercase;">Nom *</label>
+              <input type="text" name="nom" required placeholder="Martin" class="form-input">
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: rgba(248,246,241,0.45); text-transform: uppercase;">Email *</label>
+            <input type="email" name="email" required placeholder="sophie@exemple.fr" class="form-input">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: rgba(248,246,241,0.45); text-transform: uppercase;">Téléphone</label>
+            <input type="tel" name="telephone" placeholder="06 XX XX XX XX" class="form-input">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: rgba(248,246,241,0.45); text-transform: uppercase;">Type de demande</label>
+            <div style="position: relative;">
+              <select name="type" class="form-input" style="appearance: none; cursor: pointer; padding-right: 44px;">
+                <option value="location">Location</option>
+                <option value="achat">Achat</option>
+                <option value="renseignement">Renseignement</option>
+              </select>
+              <div style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6 L8 10 L12 6" stroke="rgba(248,246,241,0.45)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: rgba(248,246,241,0.45); text-transform: uppercase;">Date souhaitée</label>
+            <input type="date" name="date" class="form-input" style="color: rgba(248,246,241,0.7); color-scheme: dark;">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: rgba(248,246,241,0.45); text-transform: uppercase;">Message (optionnel)</label>
+            <textarea name="message" rows="3" placeholder="Surface à climatiser, horaires préférés..." class="form-input" style="resize: vertical; line-height: 1.65;"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Réserver mon créneau →</button>
+        </form>
+      </div>
+      <div id="success-container" style="display: none; background-color: rgba(143,175,138,0.12); border: 1px solid rgba(143,175,138,0.24); border-radius: 24px; padding: 80px 48px; text-align: center;">
+        <div style="width: 72px; height: 72px; background-color: #8FAF8A; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 32px;">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M7 16 L13 22 L25 10" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: #F8F6F1; margin-bottom: 16px;">Demande envoyée !</h3>
+        <p style="font-size: 16px; font-weight: 300; color: rgba(248,246,241,0.62); line-height: 1.75; max-width: 340px; margin: 0 auto;">Nous vous rappelons dans l'heure pour confirmer votre rendez-vous d'installation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<section style="padding: 80px 48px; background-color: #F8F6F1; border-top: 1px solid rgba(26,26,26,0.06);">
+  <div class="contact-flex" style="max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;" data-reveal>
+    <div>
+      <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 300; color: #1A1A1A; line-height: 1.2; margin-bottom: 10px;">Un conseil ? Une question ?</h3>
+      <p style="font-size: 15px; font-weight: 300; color: #888; line-height: 1.65;">Notre équipe répond du lundi au samedi, de 8h à 19h.<br>Intervention d'urgence 7j/7.</p>
+    </div>
+    <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+      <a href="tel:0782712835" class="btn-contact-phone">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2L4.5 4.5C4.5 4.5 4 7 5.5 8.5C7 10 9.5 9.5 9.5 9.5L12 12C12 12 10 13.5 8 12C6 10.5 4 8 2 2Z" fill="#F8F6F1"/></svg>
+        <span style="font-size: 17px; font-weight: 500; color: #F8F6F1; letter-spacing: 0.04em;">07 82 71 28 35</span>
+      </a>
+      <a href="#reserver" class="btn-contact-rdv">Prendre rendez-vous</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background-color: #1A1A1A; padding: 72px 48px 40px;">
+  <div style="max-width: 1280px; margin: 0 auto;">
+    <div class="footer-grid" style="display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 64px; margin-bottom: 64px;">
+      <div>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; letter-spacing: 0.18em; color: #F8F6F1; margin-bottom: 5px;">ZÉPHYR</div>
+        <div style="font-size: 10px; font-weight: 400; letter-spacing: 0.2em; color: rgba(248,246,241,0.28); text-transform: uppercase; margin-bottom: 22px;">Climatisation</div>
+        <p style="font-size: 14px; font-weight: 300; color: rgba(248,246,241,0.38); line-height: 1.78; max-width: 280px;">Location et vente de climatiseurs. Fraîcheur à domicile, livraison rapide, installation professionnelle incluse.</p>
+      </div>
+      <div>
+        <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.2em; color: rgba(248,246,241,0.28); text-transform: uppercase; margin-bottom: 22px;">Navigation</div>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <a href="#offres" class="footer-link">Nos offres</a>
+          <a href="#pourquoi" class="footer-link">Nos engagements</a>
+          <a href="#avis" class="footer-link">Avis clients</a>
+          <a href="#reserver" class="footer-link">Réserver</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.2em; color: rgba(248,246,241,0.28); text-transform: uppercase; margin-bottom: 22px;">Contact</div>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px;">
+          <span style="font-size: 14px; font-weight: 300; color: rgba(248,246,241,0.62);">07 82 71 28 35</span>
+          <span style="font-size: 14px; font-weight: 300; color: rgba(248,246,241,0.62);">contact@zephyr-clim.fr</span>
+          <span style="font-size: 14px; font-weight: 300; color: rgba(248,246,241,0.62);">Lun–Sam : 8h–19h</span>
+        </div>
+        <div style="display: flex; gap: 16px;">
+          <a href="#" class="footer-link-sm">Instagram</a>
+          <a href="#" class="footer-link-sm">Facebook</a>
+          <a href="#" class="footer-link-sm">Google</a>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(248,246,241,0.07); padding-top: 32px; flex-wrap: wrap; gap: 14px;">
+      <span style="font-size: 12px; font-weight: 300; color: rgba(248,246,241,0.22);">© 2025 ZÉPHYR — Tous droits réservés</span>
+      <div style="display: flex; gap: 24px;">
+        <a href="#" class="footer-link-legal">Mentions légales</a>
+        <a href="#" class="footer-link-legal">Confidentialité</a>
+        <a href="#" class="footer-link-legal">CGV</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(248,246,241,0.96)';
+      nav.style.boxShadow = '0 1px 0 rgba(26,26,26,0.08)';
+    } else {
+      nav.style.background = 'transparent';
+      nav.style.boxShadow = 'none';
+    }
+  }, { passive: true });
+
+  // Scroll reveal
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = parseInt(entry.target.style.transitionDelay) || 0;
+        entry.target.style.transition = `opacity 0.75s ease ${delay}ms, transform 0.75s ease ${delay}ms`;
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+  document.querySelectorAll('[data-reveal]').forEach(el => {
+    revealObs.observe(el);
+  });
+
+  // Counters
+  let countersStarted = false;
+  const statsBar = document.getElementById('stats-bar');
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !countersStarted) {
+        countersStarted = true;
+        animateCounters();
+        counterObs.disconnect();
+      }
+    });
+  }, { threshold: 0.35 });
+  if (statsBar) counterObs.observe(statsBar);
+
+  function animateCounters() {
+    const duration = 2200;
+    const start = performance.now();
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    let raf;
+    const tick = (now) => {
+      const elapsed = Math.min(now - start, duration);
+      const t = easeOut(elapsed / duration);
+      const clients = Math.round(1200 * t);
+      const satisfaction = Math.round(98 * t);
+      const note = Math.round(49 * t);
+      document.getElementById('counter-clients').textContent = clients >= 1200 ? '1 200+' : String(clients);
+      document.getElementById('counter-satisfaction').textContent = satisfaction + '%';
+      document.getElementById('counter-note').textContent = (note / 10).toFixed(1) + '/5';
+      if (elapsed < duration) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+
+  // Form submit
+  document.getElementById('contact-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('form-container').style.display = 'none';
+    document.getElementById('success-container').style.display = 'block';
+  });
+</script>
+</body>
+</html>
